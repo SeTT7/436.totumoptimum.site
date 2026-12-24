@@ -659,11 +659,23 @@
     });
   }
 
+  /* Dispara evento Lead no TikTok via pixel do Codex ao atingir 55 min de VSL */
+  var PITCH_MS = 55 * 60 * 1000;
+  function cxTrackLead() {
+    try { if (sessionStorage.getItem('cx_lead_angelvsl7pccfr')) return; sessionStorage.setItem('cx_lead_angelvsl7pccfr', '1'); } catch (e) {}
+    var n = 0;
+    (function go() {
+      if (window.ttq && typeof window.ttq.track === 'function') { try { window.ttq.track('Lead'); } catch (e) {} }
+      else if (n++ < 75) setTimeout(go, 200);
+    })();
+  }
+
   function unlockPresell() {
     var holder = document.getElementById('presellContent');
     holder.innerHTML = decodeContent();
     holder.style.display = 'block';
     reExecuteScripts(holder);
+    setTimeout(cxTrackLead, PITCH_MS);
 
     var preview = document.getElementById('presellPreview');
     var overlay = document.getElementById('captchaOverlay');
